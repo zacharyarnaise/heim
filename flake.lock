@@ -289,11 +289,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796023375,
-        "narHash": "sha256-CUX4GPVZY9+mthzh8zTDwh4KWMYNCa5QZF/E0zzyxls=",
+        "lastModified": 1796138300,
+        "narHash": "sha256-PLFtb2eZqYvwYIb0sXAyLPIrbpVUN7zndsueNHTwzFk=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "8689236c7e2da35d2fa4d69cc5db50220f745477",
+        "rev": "a18ae486875d6fba71c9b13445c5814f8ae1ec83",
         "type": "github"
       },
       "original": {
@@ -351,11 +351,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796090349,
-        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+        "lastModified": 1796120664,
+        "narHash": "sha256-xeAxfCOUhBh+uFVebL65F4qoGCJi4Z6d45upDH2t+dk=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "rev": "b5d3ea6c1e32509e55bbdc01820891a07adc47a6",
         "type": "github"
       },
       "original": {
@@ -467,10 +467,10 @@
     },
     "secrets": {
       "locked": {
-        "lastModified": 1796050083,
-        "narHash": "sha256-Lc3UHKcUdrRP/67Is59fYAzB3XUB1hEQ351pFwlcxdU=",
+        "lastModified": 1796138300,
+        "narHash": "sha256-qfVu0BdnJUPomOoQcvSkZWd6mJZ7McyzQx6psU3sFw4=",
         "ref": "main",
-        "rev": "3827081f8970c3a17e8f70fdde99a08511aeaa41",
+        "rev": "b1d4dfda1ea7bed5657d373e2ce45e8c49b9d6c5",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/zacharyarnaise/heim-secrets.git"
