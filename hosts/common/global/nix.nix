@@ -1,9 +1,13 @@
 {
+  config,
+  inputs,
   lib,
   pkgs,
   ...
 }: {
   environment.systemPackages = [pkgs.dix]; # nh requires it for diff on remote hosts
+
+  sops.secrets."nix/signing-key" = lib.mkIf config.hostSpec.isDeployer {};
 
   nix = {
     # https://github.com/NixOS/nix/issues/2982
@@ -29,6 +33,11 @@
       ];
       extra-trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        (lib.trim (builtins.readFile "${inputs.secrets}/hosts/calcifer/nix-signing-key.pub"))
+        (lib.trim (builtins.readFile "${inputs.secrets}/hosts/ponyo/nix-signing-key.pub"))
+      ];
+      secret-key-files = lib.mkIf config.hostSpec.isDeployer [
+        config.sops.secrets."nix/signing-key".path
       ];
 
       connect-timeout = 5;

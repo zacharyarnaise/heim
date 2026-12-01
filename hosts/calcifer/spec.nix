@@ -3,6 +3,7 @@
     name = "calcifer";
     kind = "desktop";
     isWork = true;
+    isDeployer = true;
 
     kbdModel = "pc105";
     kbdLayout = "us";

@@ -22,6 +22,11 @@ in {
       default = false;
       description = "Whether the host is used for work";
     };
+    isDeployer = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Whether the host signs Nix store paths to deploy to other hosts";
+    };
 
     # Auto-derived options
     isDesktop = mkOption {
