@@ -45,10 +45,11 @@ diff-config host=`hostname` rev="HEAD":
       "$(nix-store --query --deriver "result-{{ host }}-${sha:0:7}")" \
       "$(nix-store --query --deriver "result-{{ host }}-tree")"
 
-# Build locally and switch a remote host
+# Build locally and deploy to a remote host
+[arg("mode", long="mode")]
 [group("remote")]
-deploy host:
-    nh os switch . -H {{ host }} --target-host {{ host }} -e empty-password
+deploy host mode="switch":
+    nh os {{ mode }} . -H {{ host }} --target-host {{ host }} -e empty-password
 
 # Generate a host key, pause for secrets management, then install with nixos-anywhere
 [group("remote")]
