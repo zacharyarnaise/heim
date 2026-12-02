@@ -6,20 +6,18 @@
 }: let
   inherit (config.sops) secrets;
   ready = "/storage/data01/slskd/ready";
-  failed = "/storage/data01/slskd/failed";
   navidrome = config.services.navidrome.settings;
 
   slskdCompleteHook = pkgs.writers.writePython3 "slskd-complete-hook" {flakeIgnore = ["E501"];} ''
     import json
     import os
-    import shutil
     from pathlib import Path
 
     downloads = Path("${config.services.slskd.settings.directories.downloads}").resolve()
     target = Path(json.loads(os.environ["SLSKD_SCRIPT_DATA"])["localDirectoryName"]).resolve()
     if target.parent != downloads or not target.is_dir():
         raise SystemExit(f"{target} isn't a directory or not under {downloads}")
-    shutil.move(target, Path("${ready}") / target.name)
+    (Path("${ready}") / target.name).touch()
   '';
 in {
   sops.secrets."music-import".owner = "zach";
@@ -36,10 +34,7 @@ in {
       UMask = "0002";
     };
 
-    tmpfiles.rules = [
-      "d ${ready}  0775 slskd slskd -"
-      "d ${failed} 0755 zach  zach  -"
-    ];
+    tmpfiles.rules = ["d ${ready} 0775 slskd slskd -"];
 
     paths.music-import = {
       wantedBy = ["paths.target"];
@@ -58,7 +53,7 @@ in {
         pkgs.ffmpeg-headless
       ];
       environment = {
-        MUSIC_IMPORT_FAILED = failed;
+        MUSIC_IMPORT_DOWNLOADS = config.services.slskd.settings.directories.downloads;
         MUSIC_IMPORT_READY = ready;
         NAVIDROME_URL = "http://${navidrome.Address}:${toString navidrome.Port}";
         PYTHONUNBUFFERED = "1";

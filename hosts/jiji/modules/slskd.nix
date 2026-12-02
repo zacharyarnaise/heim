@@ -36,6 +36,7 @@ in {
 
       # All durations are in minutes
       retention = {
+        files.complete = 1440;
         search = 1152;
         transfers = {
           download = {

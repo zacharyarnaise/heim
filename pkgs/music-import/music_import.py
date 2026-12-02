@@ -2,7 +2,6 @@ import hashlib
 import json
 import os
 import secrets
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,8 +10,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+DOWNLOADS = Path(os.environ["MUSIC_IMPORT_DOWNLOADS"])
 READY = Path(os.environ["MUSIC_IMPORT_READY"])
-FAILED = Path(os.environ["MUSIC_IMPORT_FAILED"])
 BEETS_RETRIES = 3
 
 
@@ -132,7 +131,8 @@ def navidrome_subsonic_request(endpoint: str, params: dict) -> dict:
 def main() -> None:
     imported = False
     failed = False
-    for entry in sorted(READY.iterdir()):
+    for ready in sorted(READY.iterdir()):
+        entry = DOWNLOADS / ready.name
         ok = False
         if entry.is_dir():
             print(f"Importing {entry.name}")
@@ -145,16 +145,11 @@ def main() -> None:
                 print(f"{entry.name}: {e!r}", file=sys.stderr)
 
         if ok:
-            shutil.rmtree(entry)
             imported = True
-            continue
-
-        dest = FAILED / entry.name
-        if dest.exists():
-            dest = FAILED / f"{entry.name}.{int(time.time())}"
-        shutil.move(entry, dest)
-        print(f"{entry.name}: moved to {dest}", file=sys.stderr)
-        failed = True
+        else:
+            print(f"{entry.name}: import failed", file=sys.stderr)
+            failed = True
+        ready.unlink()
 
     if imported:
         navidrome_subsonic_request("startScan", {"fullScan": "false"})
