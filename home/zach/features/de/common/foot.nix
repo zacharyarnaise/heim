@@ -16,6 +16,7 @@
       };
       bell = {
         notify = "no";
+        system = "no";
         visual = "yes";
       };
       colors-dark.blur = "yes";
