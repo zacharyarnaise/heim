@@ -8,7 +8,7 @@
       sync_address = "http://${config.heim.net.services.atuin.ip}:${toString config.heim.net.services.atuin.port}";
       sync_frequency = "15m";
       db_path = "/persist${config.home.homeDirectory}/.atuin.db";
-      session_path = "/persist${config.home.homeDirectory}/.atuin-session";
+      meta.db_path = "/persist${config.home.homeDirectory}/.atuin-meta.db";
 
       dialect = "uk";
       style = "auto";
