@@ -1,11 +1,4 @@
-{pkgs, ...}: let
-  # TODO: there must be a better way to do this??
-  kubeletImageGc = pkgs.writeText "90-image-gc.conf" ''
-    apiVersion: kubelet.config.k8s.io/v1beta1
-    kind: KubeletConfiguration
-    imageMaximumGCAge: 72h
-  '';
-in {
+{pkgs, ...}: {
   home.packages = [pkgs.k3d];
 
   # Usage:
@@ -17,9 +10,15 @@ in {
     apiVersion = "k3d.io/v1alpha5";
     kind = "Simple";
     metadata.name = "k3s-default";
-    volumes = [
+    files = [
       {
-        volume = "${kubeletImageGc}:/var/lib/rancher/k3s/agent/etc/kubelet.conf.d/90-image-gc.conf";
+        description = "Kubelet image GC";
+        source = ''
+          apiVersion: kubelet.config.k8s.io/v1beta1
+          kind: KubeletConfiguration
+          imageMaximumGCAge: 72h
+        '';
+        destination = "/var/lib/rancher/k3s/agent/etc/kubelet.conf.d/90-image-gc.conf";
         nodeFilters = ["server:*"];
       }
     ];
