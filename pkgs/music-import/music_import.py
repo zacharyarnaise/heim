@@ -1,7 +1,5 @@
-import hashlib
 import json
 import os
-import secrets
 import subprocess
 import sys
 import tempfile
@@ -106,14 +104,9 @@ def navidrome_subsonic_request(endpoint: str, params: dict) -> dict:
          https://opensubsonic.github.io/docs/endpoints/
     """
     u = f"{os.environ['NAVIDROME_URL']}/rest/{endpoint}"
-    salt = secrets.token_urlsafe(32)
     params.update(
         {
-            "u": os.environ["NAVIDROME_USER"],
-            "t": hashlib.md5(
-                (os.environ["NAVIDROME_PASSWORD"] + salt).encode()
-            ).hexdigest(),
-            "s": salt,
+            "apiKey": os.environ["NAVIDROME_API_KEY"],
             "v": "1.16.1",
             "c": "music-import",
             "f": "json",
