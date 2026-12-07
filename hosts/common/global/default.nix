@@ -40,7 +40,4 @@
   documentation.info.enable = false;
 
   services.journald.settings.Journal.MaxRetentionSec = "30d";
-
-  services.irqbalance.enable = true;
-  systemd.services.irqbalance.serviceConfig.ProtectKernelTunables = "no";
 }
