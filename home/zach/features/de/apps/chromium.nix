@@ -1,5 +1,5 @@
 {pkgs, ...}: let
-  package = pkgs.ungoogled-chromium;
+  package = pkgs.stable.ungoogled-chromium;
 in {
   programs.chromium = {
     enable = true;
