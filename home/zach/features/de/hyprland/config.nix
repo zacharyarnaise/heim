@@ -132,7 +132,7 @@
         key_press_enables_dpms = true;
         mouse_move_enables_dpms = true;
         on_focus_under_fullscreen = 2;
-        vrr = 1;
+        vrr = 3;
       };
 
       render = {
