@@ -46,7 +46,7 @@
     max-jobs = 8;
     cores = 6;
   };
-  powerManagement.cpuFreqGovernor = lib.mkDefault "performance";
+  powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
   swapDevices = [
     {
       device = "/.swapvol/swapfile";
