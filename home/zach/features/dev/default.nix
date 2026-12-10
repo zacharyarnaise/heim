@@ -23,6 +23,7 @@
       (pkgs)
       age
       hugo
+      nmap
       nodejs
       openssl
       pnpm
