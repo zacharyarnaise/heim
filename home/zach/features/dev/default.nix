@@ -4,6 +4,7 @@
 
     ./ansible.nix
     ./direnv.nix
+    ./gh.nix
     ./git.nix
     ./golang.nix
     ./gpg.nix
