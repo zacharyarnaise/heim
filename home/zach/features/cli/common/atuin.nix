@@ -7,8 +7,9 @@
       auto_sync = true;
       sync_address = "http://${config.heim.net.services.atuin.ip}:${toString config.heim.net.services.atuin.port}";
       sync_frequency = "15m";
-      db_path = "/persist${config.home.homeDirectory}/.atuin.db";
-      meta.db_path = "/persist${config.home.homeDirectory}/.atuin-meta.db";
+      db_path = "/persist${config.home.homeDirectory}/.local/share/atuin/db";
+      meta.db_path = "/persist${config.home.homeDirectory}/.local/share/atuin/meta";
+      key_path = "/persist${config.home.homeDirectory}/.local/share/atuin/key";
 
       dialect = "uk";
       style = "auto";
