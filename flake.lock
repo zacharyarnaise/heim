@@ -461,10 +461,10 @@
     },
     "secrets": {
       "locked": {
-        "lastModified": 1797595791,
-        "narHash": "sha256-cDXJiwsTd1k5zO6prIBDrmxVVsrXd9kQYPCPrrBo/jc=",
+        "lastModified": 1797596661,
+        "narHash": "sha256-6pDkCTkamvfs3s0BNEs6IS3vVCmmYCA36srczJMjFcA=",
         "ref": "main",
-        "rev": "87ccd8e83fbe9ae3db4401e9c314623e44e8ee70",
+        "rev": "d51ad1a939b9f62cef83605d9c3b83ddcf46b503",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/zacharyarnaise/heim-secrets.git"
