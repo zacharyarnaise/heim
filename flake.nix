@@ -111,7 +111,6 @@
     nixosConfigurations = lib.listToAttrs [
       (mkNixos "calcifer" "x86_64-linux")
       (mkNixos "jiji" "x86_64-linux")
-      (mkNixos "noface" "x86_64-linux")
       (mkNixos "ponyo" "x86_64-linux")
     ];
 

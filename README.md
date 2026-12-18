@@ -44,7 +44,6 @@ Here you'll find my [NixOS](https://nixos.org/) & [home-manager](https://github.
 │    ├─ users/    # Host-level user declaration
 │  ├─ calcifer/  # Desktop
 │  ├─ jiji/      # Headless - WireGuard + Atuin, Navidrome, Nextcloud and slskd
-│  ├─ noface/    # Headless - VirtualBox guest used for debugging/testing
 │  ├─ ponyo/     # Laptop
 ├─ lib/               # Nix utilities/helpers
 ├─ modules/           # Reusable, abstract pieces of config for home-manager, NixOS or both.
