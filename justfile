@@ -51,7 +51,7 @@ diff-config host=`hostname` rev="HEAD":
 deploy host mode="switch":
     nh os {{ mode }} . -H {{ host }} --target-host {{ host }} -e empty-password
 
-# Generate a host key, pause for secrets management, then install with nixos-anywhere
+# Generate host keys, pause for secrets management, then install with nixos-anywhere
 [group("remote")]
 bootstrap host target:
     #!/usr/bin/env bash
@@ -61,7 +61,10 @@ bootstrap host target:
     key="$dir/persist/etc/ssh/ssh_host_ed25519_key"
     install -d -m755 "$(dirname "$key")"
     ssh-keygen -t ed25519 -N "" -C "{{ host }}" -f "$key"
-    echo "age recipient: $(ssh-to-age < "$key.pub")"
+    age="$dir/persist/var/lib/sops-nix/key.txt"
+    install -d -m700 "$(dirname "$age")"
+    age-keygen -o "$age"
+    echo "age recipient: $(age-keygen -y "$age")"
     echo "public key: $(cat "$key.pub")"
     read -rp "Encrypt the host's secrets, add its public key to heim-secrets and push, then press Enter "
     nix flake update secrets

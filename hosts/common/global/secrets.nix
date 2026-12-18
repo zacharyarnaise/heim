@@ -11,6 +11,10 @@ in {
 
   sops = {
     defaultSopsFile = "${inputs.secrets}/hosts/${hostName}/secrets.yaml";
+    age = {
+      keyFile = "/persist/var/lib/sops-nix/key.txt";
+      sshKeyPaths = [];
+    };
 
     secrets =
       lib.mapAttrs' (n: _: {

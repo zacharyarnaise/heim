@@ -22,7 +22,6 @@
         git
         age
         sops
-        ssh-to-age
         sbctl
         ;
     };
