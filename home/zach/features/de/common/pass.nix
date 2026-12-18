@@ -6,6 +6,8 @@
 }: let
   storePath = "/persist${config.home.homeDirectory}/.local/share/gopass/stores/root";
 in {
+  programs.gpg.package = pkgs.gnupg_25_experimental;
+
   home = {
     packages = builtins.attrValues {
       inherit
@@ -19,9 +21,6 @@ in {
       ".config/gopass/config".text = ''
         [mounts]
             path = ${storePath}
-        [generate]
-            length = 48
-            symbols = true
       '';
     };
 
