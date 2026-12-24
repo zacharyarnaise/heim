@@ -2,10 +2,13 @@
   config,
   inputs,
   lib,
+  pkgs,
   ...
 }: let
   inherit (inputs) secrets;
 in {
+  home.packages = [pkgs.git-town];
+
   programs = {
     difftastic = {
       enable = true;
@@ -22,6 +25,10 @@ in {
     git = {
       settings = {
         format.signOff = "false";
+        git-town = {
+          main-branch = "main";
+          push-branches = false;
+        };
         user.email = "121795280+zacharyarnaise@users.noreply.github.com";
         user.name = "Zachary Arnaise";
       };

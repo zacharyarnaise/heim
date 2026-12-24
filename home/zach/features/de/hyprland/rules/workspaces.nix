@@ -44,11 +44,11 @@ in {
       ]
       # ---------------------- Bind workspaces to monitors --------------------
       ++ builtins.concatLists (map (m:
-        lib.lists.imap0 (
-          i: workspace: mkMonitorRule i m workspace
-        )
-        m.workspaces)
-      config.monitors);
+          lib.lists.imap0 (
+            i: workspace: mkMonitorRule i m workspace
+          )
+          m.workspaces)
+        config.monitors);
 
     # ------------------------------ Scratchpad ------------------------------
     on = [

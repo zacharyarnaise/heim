@@ -16,6 +16,26 @@
         end
       '';
     };
+    gts = {
+      description = "Sync the current stack of numbered branches (PREFIX_1, PREFIX_2, ...) with Git Town.";
+      body = ''
+        set prefix (git branch --show-current | string match -rg "^(.+_)\d+\$")
+        or begin
+          echo "Current branch name does not end with _<number>" >&2
+          return 1
+        end
+        git fetch origin; or return
+        set parent main
+        for branch in (git for-each-ref --format="%(refname)" refs/heads refs/remotes/origin | string replace -r "^refs/(heads|remotes/origin)/" "" | string match -r "^$prefix\d+\$" | sort -Vu)
+          if not git show-ref --verify --quiet refs/heads/$branch
+            git branch --track $branch origin/$branch; or return
+          end
+          git config git-town-branch.$branch.parent $parent; or return
+          set parent $branch
+        end
+        git town sync --stack $argv
+      '';
+    };
     gwip = {
       description = "Commit all current changes with a WIP message.";
       body = ''

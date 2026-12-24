@@ -32,5 +32,7 @@
     gsm = "git switch main";
     gst = "git status";
     gsw = "git switch";
+    gtc = "git town continue";
+    gtu = "git town undo";
   };
 }
